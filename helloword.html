@@ -1,19 +1,39 @@
-<!DOCTYPE HTML> 
+<!DOCTYPE HTML>
 <html>
  
 <body>
     <p>Before the script...</p>
     <script>
-        let input = 101;
-
-        if (input % 2 == 0) {
-            alert(input + ' is even number');
-        } else if (imput % 2 != 0) {
-            alert(input + ' is odd number');
-        } else { 
-            alert('This is Zero number');
+        alert('Hello, world!');
+    </script>
+    <p>...After the first block script.</p>
+    <script type="text/javascript">
+        alert('Hello, world! - using script tag with type attribute (old)');
+    </script>
+    <script src="javascripts/testjs.js">
+        alert('this will be ignored')
+    </script>
+<head>
+    <title>Enter your number:</title>
+    <input type="text" id="numberInput" />
+    <button onclick="checkNumber()">Check Number</button>
+    <p id="result"></p>
+    <script>
+        function checkNumber() {
+            var number = document.getElementById("numberInput").value;
+            var result = document.getElementById("result");
+            if (isNaN(number) || number.trim() === "") {
+                result.textContent = "Please enter a valid number.";
+            } else if (parseInt(number, 10) === 0) {
+                result.textContent = "zero integer number";
+            } else if (parseInt(number, 10) % 2 === 0) {
+                result.textContent = number + " is even.";
+            } else {
+                result.textContent = number + " is odd.";
+            }
         }
     </script>
+</head>
 </body>
  
 </html>
